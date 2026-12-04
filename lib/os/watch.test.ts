@@ -73,6 +73,13 @@ test("watch POST rejects bad tokens and bad bodies before any network or DB", as
   assert.equal((await post({ Authorization: "Bearer wrong" }, { message: "hi" })).status, 401);
   assert.equal((await post({ Authorization: "Bearer wrist-token" }, { message: "" })).status, 400);
   assert.equal((await post({ Authorization: "Bearer wrist-token" }, { message: "hi", wait: 99 })).status, 400);
+  const keyed = (key: string) => POST(new Request(`https://www.wallerstedt.live/api/watch?key=${key}`, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: "" }),
+  }));
+  assert.equal((await keyed("wrist-token")).status, 400);
+  assert.equal((await keyed("wrong")).status, 401);
+  assert.equal((await keyed("")).status, 401);
   delete process.env.WATCH_TOKEN;
+  assert.equal((await keyed("")).status, 401);
   assert.equal((await post({ Authorization: "Bearer " }, { message: "hi" })).status, 401);
 });

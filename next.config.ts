@@ -88,6 +88,13 @@ const nextConfig: NextConfig = {
         headers: privateHeaders,
       },
       {
+        source: "/elon.shortcut",
+        headers: [
+          { key: "Content-Type", value: "application/vnd.apple.shortcut" },
+          { key: "Content-Disposition", value: 'attachment; filename="Elon.shortcut"' },
+        ],
+      },
+      {
         source: "/accounting-sw.js",
         headers: [
           { key: "Content-Type", value: "application/javascript; charset=utf-8" },

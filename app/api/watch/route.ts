@@ -12,7 +12,8 @@ export const maxDuration = 60;
 
 function authorize(request: Request) {
   const token = process.env.WATCH_TOKEN;
-  if (!token || !secretEqual(request.headers.get("authorization") ?? "", `Bearer ${token}`)) throw new AccountingError("Unauthorized.", 401, "unauthorized");
+  const given = request.headers.get("authorization") ?? `Bearer ${new URL(request.url).searchParams.get("key") ?? ""}`;
+  if (!token || !secretEqual(given, `Bearer ${token}`)) throw new AccountingError("Unauthorized.", 401, "unauthorized");
 }
 
 export async function POST(request: Request) {
