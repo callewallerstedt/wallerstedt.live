@@ -44,6 +44,10 @@ https://wallerstedt.live/bolag/<key>/live
 
 Replace `<key>` with your Bolag access key. On `agent.wallerstedt.live`, `/<key>/live` (and `/live/<key>`) is rewritten to `/bolag/<key>/live`. `/<key>` and `/vault/<key>` still open the agent workspace. This route opens the sheet, requests the microphone and connects automatically, without loading overview data or dashboard prefetches. It uses the normal owner session; if signed out, sign in on that same URL and Live continues automatically. Safari and the Home Screen app may have separate sessions. If iOS blocks automatic microphone access, close the sheet and tap the mic to retry; if playback is blocked, use **Tap to hear Live**. The Live footer also contains the direct URL.
 
+### Apple Watch
+
+A Watch Shortcut (dictate → **Get Contents of URL** → speak) reaches Elon without touching Live or any phone path. `POST /api/watch` with Bearer `WATCH_TOKEN` and `{ "message": "…", "wait": 45 }` (`wait` is 0–50 seconds, default 45) forwards `{ message: "[Apple Watch] …", source: "apple-watch", agent: "elon", timestamp, watch: { id, reply } }` to `WATCH_WEBHOOK_URL` / `WATCH_WEBHOOK_TOKEN` when both are set, otherwise to Elon's voice webhook, then answers `{ ok, id, reply }` with `reply` null on timeout. `GET /api/watch?id=<id>` (same token) fetches a late reply. Elon answers with `POST /api/watch/reply` `{ "id": "…", "text": "…" }` using the Boss inbox Bearer token (`BOSS_VOICE_INBOX_TOKEN` or `BOSS_VOICE_WEBHOOK_TOKEN`). Replies are stored for one hour under a watch-only owner hash, never in the Live inbox.
+
 ### Refreshing the streaming numbers
 
 The Music tab reads `lib/os/music-data.json`, built from a Spotify for Artists
